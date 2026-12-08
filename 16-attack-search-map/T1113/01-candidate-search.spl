@@ -1,0 +1,3 @@
+index=* ((source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=1) (Image="*SnippingTool.exe" OR Image="*psr.exe" OR Image="*ScreenClippingHost.exe")) OR (source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=11) (TargetFilename="*.png" OR TargetFilename="*.mht")))
+| table _time host source EventCode Image TargetFilename ProcessGuid
+| sort 0 - _time

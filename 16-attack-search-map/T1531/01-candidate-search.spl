@@ -1,0 +1,3 @@
+index=* (((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4723) OR ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4724) OR ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4725) OR ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4726) OR ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4740))
+| table _time index host source sourcetype EventCode SubjectUserName TargetUserName TargetSid Keywords
+| sort 0 - _time

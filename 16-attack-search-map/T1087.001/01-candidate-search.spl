@@ -1,0 +1,3 @@
+index=* (((source="*Microsoft-Windows-PowerShell/Operational*" EventCode=4104) ScriptBlockText="*Get-LocalUser*") OR ((source="*Microsoft-Windows-Sysmon/Operational*" EventCode=1) Image="*net.exe" CommandLine="*user*"))
+| table _time index host source sourcetype EventCode Image CommandLine ParentImage ProcessGuid ScriptBlockText
+| sort 0 - _time

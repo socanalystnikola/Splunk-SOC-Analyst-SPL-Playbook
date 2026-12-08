@@ -1,0 +1,7 @@
+index=* ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") (EventCode=4625))
+| eval src=coalesce(IpAddress,SourceIP,SourceIp)
+| where isnotnull(src) AND src!="-" AND src!=""
+| bin _time span=5m
+| stats count as Failures dc(TargetUserName) as UniqueUsers values(TargetUserName) as Accounts by _time host src
+| where UniqueUsers>=3
+| sort 0 - Failures

@@ -1,0 +1,3 @@
+index=* (((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") (EventCode=5140 OR EventCode=5145)) OR (source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=3) DestinationPort=445))
+| table _time host source EventCode ShareName RelativeTargetName IpAddress AccessMask Image SourceIp DestinationIp ProcessGuid
+| sort 0 - _time

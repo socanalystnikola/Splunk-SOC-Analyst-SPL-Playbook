@@ -1,0 +1,3 @@
+index=* (((source="WinEventLog:System" OR source="XmlWinEventLog:System" OR source="System") (EventCode=7031 OR EventCode=7034 OR EventCode=7036)) OR (source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=1) ((Image="*sc.exe" OR Image="*net.exe") CommandLine="*stop*" OR Image="*taskkill.exe")))
+| table _time host source EventCode Image CommandLine ProcessGuid ServiceName param1 param2
+| sort 0 - _time

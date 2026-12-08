@@ -1,0 +1,3 @@
+index=* (source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=1 OR EventCode=3 OR EventCode=11))
+| stats values(Image) as Images values(DestinationIp) as Destinations values(TargetFilename) as Files values(EventCode) as Events by host ProcessGuid
+| where isnotnull(Destinations) AND isnotnull(Files)

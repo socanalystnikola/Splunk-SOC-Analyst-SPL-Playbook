@@ -1,0 +1,3 @@
+index=* ((source="*Microsoft-Windows-TerminalServices-RemoteConnectionManager/Operational*" EventCode=1149) OR (((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4624) LogonType=10) OR (source="*Microsoft-Windows-TerminalServices-LocalSessionManager/Operational*" EventCode=24) OR (source="*Microsoft-Windows-TerminalServices-LocalSessionManager/Operational*" EventCode=25))
+| table _time index host source sourcetype EventCode TargetUserName LogonType TargetLogonId IpAddress SourceIP SessionID
+| sort 0 - _time

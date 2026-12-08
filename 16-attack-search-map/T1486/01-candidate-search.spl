@@ -1,0 +1,5 @@
+index=* (source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=11))
+| bin _time span=5m
+| stats dc(TargetFilename) as DistinctFiles values(Image) as Image by _time host ProcessGuid
+| where DistinctFiles>=20
+| sort 0 - DistinctFiles

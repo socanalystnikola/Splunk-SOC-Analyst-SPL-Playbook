@@ -1,0 +1,6 @@
+index=* ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") (EventCode=4624 OR EventCode=4672))
+| eval LogonId=coalesce(TargetLogonId,SubjectLogonId)
+| eval Account=coalesce(TargetUserName,SubjectUserName)
+| where isnotnull(LogonId) AND LogonId!="0x3e7" AND LogonId!="0x0"
+| stats values(EventCode) as EventCodes values(Account) as Accounts values(LogonType) as LogonTypes values(PrivilegeList) as Privileges by host LogonId
+| where mvcount(EventCodes)>1

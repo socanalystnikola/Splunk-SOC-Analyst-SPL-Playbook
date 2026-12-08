@@ -1,0 +1,3 @@
+index=* (source="*Microsoft-Windows-PowerShell/Operational*" EventCode=4104) ScriptBlockText="*Win32_OperatingSystem*"
+| table _time index host source sourcetype EventCode ScriptBlockText ScriptBlockId Image CommandLine ParentImage ProcessGuid
+| sort 0 - _time

@@ -1,0 +1,3 @@
+index=* (((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4698) OR ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") EventCode=4702))
+| table _time index host source sourcetype EventCode SubjectUserName TaskName TaskContent
+| sort 0 - _time

@@ -1,0 +1,3 @@
+| inputlookup synthetic-events.csv
+| where provider="Sysmon"
+| stats values(EventCode) as Events values(TargetFilename) as Files values(DestinationPort) as Ports by host ProcessGuid

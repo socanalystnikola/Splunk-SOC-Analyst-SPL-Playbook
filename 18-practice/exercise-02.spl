@@ -1,0 +1,6 @@
+| inputlookup synthetic-events.csv
+| where provider="Security" AND EventCode=4625
+| eval _time=strptime(timestamp,"%Y-%m-%dT%H:%M:%S%z")
+| bin _time span=5m
+| stats count as Failures dc(TargetUserName) as UniqueUsers by _time host IpAddress
+| where UniqueUsers>=3

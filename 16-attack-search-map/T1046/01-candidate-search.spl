@@ -1,0 +1,4 @@
+index=* (source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=3) Initiated=true)
+| bin _time span=5m
+| stats dc(DestinationPort) as UniquePorts dc(DestinationIp) as UniqueHosts count as Connections by _time host Image
+| sort 0 - UniquePorts

@@ -1,0 +1,3 @@
+index=* (((source="*Microsoft-Windows-Sysmon/Operational*" EventCode=23) OR (source="*Microsoft-Windows-Sysmon/Operational*" EventCode=26)) OR ((source="*Microsoft-Windows-PowerShell/Operational*" EventCode=4104) ScriptBlockText="*Remove-Item*"))
+| table _time index host source sourcetype EventCode Image TargetFilename ProcessGuid ScriptBlockText ScriptBlockId
+| sort 0 - _time

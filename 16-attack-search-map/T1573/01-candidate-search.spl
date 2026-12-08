@@ -1,0 +1,3 @@
+index=* (source="*Microsoft-Windows-Sysmon/Operational*" (EventCode=3) Initiated=true)
+| stats count as Records dc(DestinationIp) as UniqueDestinations values(DestinationPort) as Ports by host Image
+| sort 0 - Records

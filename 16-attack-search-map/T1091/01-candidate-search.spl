@@ -1,0 +1,3 @@
+index=* ((source="WinEventLog:Security" OR source="XmlWinEventLog:Security" OR source="Security") (EventCode=6416))
+| table _time host source EventCode DeviceId DeviceDescription ClassName SubjectUserName
+| sort 0 - _time
